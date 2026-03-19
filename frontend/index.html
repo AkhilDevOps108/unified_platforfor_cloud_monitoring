@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unified SRE Control Plane Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Production-style SRE dashboard</p>
+        <h1>Unified SRE Control Plane Dashboard</h1>
+        <p class="hero-copy">
+          Monitor metrics, control infrastructure, manage Kubernetes workloads, and trigger recovery
+          actions from one clean control surface.
+        </p>
+      </div>
+      <div class="api-config">
+        <label for="apiBaseUrl">Backend API URL</label>
+        <input id="apiBaseUrl" type="text" value="http://localhost:8000">
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="section-head">
+          <h2>System Metrics</h2>
+          <button id="refreshMetricsBtn">Refresh</button>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span>CPU Usage</span>
+            <strong id="cpuMetric">-</strong>
+          </div>
+          <div class="metric-box">
+            <span>Request Rate</span>
+            <strong id="requestMetric">-</strong>
+          </div>
+          <div class="metric-box">
+            <span>Error Rate</span>
+            <strong id="errorMetric">-</strong>
+          </div>
+          <div class="metric-box">
+            <span>P95 Latency</span>
+            <strong id="latencyMetric">-</strong>
+          </div>
+        </div>
+        <pre id="metricsOutput" class="output"></pre>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>EC2 Control</h2>
+        </div>
+        <div class="form-grid">
+          <label>
+            Instance ID
+            <input id="ec2InstanceId" type="text" placeholder="i-0123456789abcdef0">
+          </label>
+          <label>
+            Region
+            <input id="ec2Region" type="text" placeholder="ap-south-1">
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="ec2StartBtn">Start</button>
+          <button id="ec2StopBtn" class="danger">Stop</button>
+          <button id="ec2StatusBtn" class="secondary">Status</button>
+        </div>
+        <pre id="ec2Output" class="output"></pre>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Kubernetes Control</h2>
+          <button id="podsRefreshBtn">Refresh Pods</button>
+        </div>
+        <div class="form-grid">
+          <label>
+            Namespace
+            <input id="k8sNamespace" type="text" placeholder="default">
+          </label>
+          <label>
+            Pod to Restart
+            <input id="podName" type="text" placeholder="my-app-5d7f8c7ff7-abcde">
+          </label>
+          <label>
+            Deployment to Scale
+            <input id="deploymentName" type="text" placeholder="my-app">
+          </label>
+          <label>
+            Replicas
+            <input id="replicaCount" type="number" min="1" value="2">
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="restartPodBtn">Restart Pod</button>
+          <button id="scaleDeploymentBtn">Scale Deployment</button>
+        </div>
+        <pre id="podsOutput" class="output"></pre>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Auto-Healing</h2>
+        </div>
+        <div class="form-grid">
+          <label>
+            API Health URL
+            <input id="healApiUrl" type="text" value="http://localhost:8000/health">
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="healBtn">Trigger Heal</button>
+        </div>
+        <pre id="healOutput" class="output"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
